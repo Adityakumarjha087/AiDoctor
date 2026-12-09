@@ -1,8 +1,8 @@
 import { Groq } from "groq-sdk";
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
+// Created on first use so importing this module (e.g. during `next build`) needs no API key.
+let client: Groq | null = null;
+const getGroq = () => (client ??= new Groq({ apiKey: process.env.GROQ_API_KEY }));
 
 export async function analyzeMedicalReport(text: string) {
   if (!process.env.GROQ_API_KEY) {
@@ -15,7 +15,7 @@ export async function analyzeMedicalReport(text: string) {
     
     console.log(`Sending ${truncatedText.length} characters to Groq for analysis...`);
 
-    const chatCompletion = await groq.chat.completions.create({
+    const chatCompletion = await getGroq().chat.completions.create({
       messages: [
         {
           role: "system",
@@ -45,4 +45,3 @@ export async function analyzeMedicalReport(text: string) {
   }
 }
 
-export default groq;
