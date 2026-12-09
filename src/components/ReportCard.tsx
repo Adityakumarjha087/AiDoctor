@@ -27,7 +27,7 @@ export default function ReportCard({ report }: ReportProps) {
         onClick={() => setExpanded(!expanded)}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ background: 'rgba(79, 70, 229, 0.1)', padding: '0.75rem', borderRadius: '8px' }}>
+          <div style={{ background: 'var(--primary-soft)', padding: '0.75rem', borderRadius: '8px' }}>
             <FileText color="var(--primary)" />
           </div>
           <div>
@@ -41,7 +41,7 @@ export default function ReportCard({ report }: ReportProps) {
       {expanded && (
         <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--card-border)', animation: 'fadeIn 0.4s ease' }}>
           <div style={{ marginBottom: '2rem' }}>
-            <h5 style={{ color: 'white', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <h5 style={{ color: 'var(--foreground)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Info size={18} color="var(--primary)" />
               Summary
             </h5>
@@ -50,7 +50,7 @@ export default function ReportCard({ report }: ReportProps) {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
             <div>
-              <h5 style={{ color: 'white', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h5 style={{ color: 'var(--foreground)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <CheckCircle size={18} color="var(--secondary)" />
                 Key Insights
               </h5>
@@ -65,7 +65,7 @@ export default function ReportCard({ report }: ReportProps) {
             </div>
 
             <div>
-              <h5 style={{ color: 'white', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h5 style={{ color: 'var(--foreground)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <AlertTriangle size={18} color="var(--accent)" />
                 Possible Issues
               </h5>
@@ -80,8 +80,8 @@ export default function ReportCard({ report }: ReportProps) {
             </div>
           </div>
 
-          <div style={{ marginTop: '2rem', background: 'rgba(255, 255, 255, 0.03)', padding: '1.5rem', borderRadius: '12px' }}>
-            <h5 style={{ color: 'white', marginBottom: '1rem' }}>Recommendations</h5>
+          <div style={{ marginTop: '2rem', background: 'var(--surface)', padding: '1.5rem', borderRadius: '12px' }}>
+            <h5 style={{ color: 'var(--foreground)', marginBottom: '1rem' }}>Recommendations</h5>
             <ul style={{ listStyle: 'none', padding: 0 }}>
               {report.analysis.recommendations.map((rec, i) => (
                 <li key={i} style={{ fontSize: '0.85rem', marginBottom: '0.5rem', display: 'flex', gap: '0.5rem' }}>

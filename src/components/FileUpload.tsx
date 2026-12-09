@@ -111,7 +111,7 @@ export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
           borderRadius: '12px', 
           padding: '3rem', 
           cursor: 'pointer',
-          backgroundColor: isDragActive ? 'rgba(79, 70, 229, 0.1)' : 'transparent',
+          backgroundColor: isDragActive ? 'var(--primary-soft)' : 'transparent',
           transition: 'all 0.3s ease',
           borderColor: isDragActive ? 'var(--primary)' : 'var(--card-border)'
         }}
@@ -123,7 +123,7 @@ export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
             <p style={{ color: 'var(--primary)' }}>Drop the file here...</p>
           ) : (
             <div>
-              <p style={{ color: 'white', fontWeight: '500' }}>Click to upload or drag and drop</p>
+              <p style={{ color: 'var(--foreground)', fontWeight: '500' }}>Click to upload or drag and drop</p>
               <p style={{ fontSize: '0.875rem', marginTop: '0.5rem' }}>PDF, PNG, JPG or DOCX (Max 10MB)</p>
             </div>
           )}
@@ -131,7 +131,7 @@ export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
       </div>
 
       {file && !uploading && !success && (
-        <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.05)', padding: '1rem', borderRadius: '8px' }}>
+        <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--surface)', padding: '1rem', borderRadius: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <FileText size={20} color="var(--primary)" />
             <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>{file.name}</span>

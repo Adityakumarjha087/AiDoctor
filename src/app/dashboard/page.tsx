@@ -70,7 +70,7 @@ export default function Dashboard() {
       ) : (
         <div className="animate-fade-in">
           {reports.length === 0 ? (
-            <div className="glass-card" style={{ padding: '5rem 2rem', textAlign: 'center', background: 'rgba(255,255,255,0.02)' }}>
+            <div className="glass-card" style={{ padding: '5rem 2rem', textAlign: 'center', background: 'var(--surface)' }}>
               <FileText size={64} color="var(--card-border)" style={{ marginBottom: '1.5rem' }} />
               <h3>No reports found</h3>
               <p style={{ marginBottom: '2rem' }}>Upload your first medical report to get AI-powered insights.</p>
@@ -78,7 +78,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <h4 style={{ color: 'white', marginBottom: '1rem' }}>Recent Reports ({reports.length})</h4>
+              <h4 style={{ color: 'var(--foreground)', marginBottom: '1rem' }}>Recent Reports ({reports.length})</h4>
               {reports.map((report) => (
                 <ReportCard key={report._id} report={report} />
               ))}

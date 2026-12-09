@@ -1,16 +1,52 @@
-:root {
-  --background: #050505;
+/* Dark (default): true black with emerald, cyan and violet accents. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #000000;
   --foreground: #ffffff;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --secondary: #10b981;
-  --accent: #f59e0b;
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --card-border: rgba(255, 255, 255, 0.1);
-  --text-muted: #94a3b8;
-  --glass-bg: rgba(15, 23, 42, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --error: #ef4444;
+  --primary: #10b981;
+  --primary-hover: #22d3ee;
+  --primary-soft: rgba(16, 185, 129, 0.12);
+  --on-primary: #000000;
+  --secondary: #22d3ee;
+  --accent: #a78bfa;
+  --surface: #0a0a0a;
+  --card-bg: #0a0a0a;
+  --card-border: #262626;
+  --text-muted: #a3a3a3;
+  --glass-bg: rgba(17, 17, 17, 0.8);
+  --glass-border: #262626;
+  --input-bg: #111111;
+  --heading-from: #ffffff;
+  --heading-to: #a3a3a3;
+  --shadow: none;
+  --shadow-hover: none;
+  --error: #f87171;
+}
+
+/* Light: white and green. */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #052e16;
+  --primary: #16a34a;
+  --primary-hover: #15803d;
+  --primary-soft: rgba(22, 163, 74, 0.1);
+  --on-primary: #ffffff;
+  --secondary: #15803d;
+  --accent: #b45309;
+  --surface: #f0fdf4;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: #bbf7d0;
+  --text-muted: #14532d;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: #bbf7d0;
+  --input-bg: #f0fdf4;
+  --heading-from: #052e16;
+  --heading-to: #16a34a;
+  --shadow: 0 1px 2px rgba(5, 46, 22, 0.06), 0 6px 16px rgba(22, 163, 74, 0.1), 0 18px 40px rgba(22, 163, 74, 0.08);
+  --shadow-hover: 0 2px 4px rgba(5, 46, 22, 0.06), 0 14px 28px rgba(22, 163, 74, 0.16), 0 30px 60px rgba(22, 163, 74, 0.12);
+  --error: #b91c1c;
 }
 
 * {
@@ -30,10 +66,11 @@ body {
 }
 
 body {
-  background-image: 
-    radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.08) 0%, transparent 40%);
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -63,7 +100,8 @@ button {
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--card-border);
   border-radius: 12px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .glass-card:hover {
@@ -74,23 +112,23 @@ button {
 /* Buttons */
 .btn-primary {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
-  color: white;
+  color: var(--on-primary);
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
 }
 
 .btn-primary:hover {
   transform: scale(1.02);
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
 }
 
 .btn-secondary {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  color: white;
+  color: var(--foreground);
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 500;
@@ -98,7 +136,7 @@ button {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--primary-soft);
 }
 
 /* Typography */
@@ -106,7 +144,8 @@ h1 {
   font-size: 3.5rem;
   font-weight: 800;
   line-height: 1.1;
-  background: linear-gradient(to right, #fff, #94a3b8);
+  background: linear-gradient(to right, var(--heading-from), var(--heading-to));
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 1.5rem;
@@ -162,11 +201,11 @@ p {
 
 .form-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--input-bg);
   border: 1px solid var(--card-border);
   border-radius: 8px;
   padding: 12px 16px;
-  color: white;
+  color: var(--foreground);
   font-size: 1rem;
   transition: border-color 0.3s ease;
 }
@@ -184,4 +223,67 @@ p {
 
 .animate-fade-in {
   animation: fadeIn 0.6s ease forwards;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+  color: var(--primary);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px); }
+.theme-toggle:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.form-input:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+/* Light theme depth, CSS only: two drifting green glows behind glassy cards that lift and tilt. */
+[data-theme="light"] body { background-color: transparent; background-image: none; }
+[data-theme="light"] body::before,
+[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.7;
+  animation: glow-drift 24s ease-in-out infinite alternate;
+}
+[data-theme="light"] body::before {
+  width: 46vmax; height: 46vmax; top: -18vmax; right: -14vmax;
+  background: radial-gradient(circle, #bbf7d0, transparent 70%);
+}
+[data-theme="light"] body::after {
+  width: 40vmax; height: 40vmax; bottom: -18vmax; left: -12vmax;
+  background: radial-gradient(circle, #dcfce7, transparent 70%);
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+@keyframes glow-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4vw, 3vw, 0) scale(1.12); }
+}
+[data-theme="light"] .glass-card { transform: perspective(900px) translateZ(0); }
+[data-theme="light"] .glass-card:hover {
+  transform: perspective(900px) rotateX(1.5deg) rotateY(-1.5deg) translateZ(8px) translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+[data-theme="light"] .glass { box-shadow: var(--shadow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .glass-card:hover, [data-theme="light"] .glass-card:hover, .theme-toggle:hover, .btn-primary:hover { transform: none; }
+  .animate-fade-in { opacity: 1; }
 }
