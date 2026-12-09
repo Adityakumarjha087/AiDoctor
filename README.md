@@ -2,6 +2,23 @@
 
 A full-stack Next.js application that allows users to securely upload medical reports and receive AI-powered insights using Groq API (Llama 3).
 
+**Live demo:** not hosted yet. It needs a MongoDB database, a Groq API key and a NextAuth secret,
+which are not provisioned anywhere; run it locally with the steps below. Architecture and data flow:
+[WORKFLOW.md](WORKFLOW.md).
+
+## Screenshots
+
+From a local run (the dashboard shows a sample report inserted for the screenshot). The theme follows
+the OS setting until the sun/moon button is used; the choice is remembered.
+
+| Light | Dark |
+|---|---|
+| ![Landing page, light](docs/screenshots/light-home.png) | ![Landing page, dark](docs/screenshots/dark-home.png) |
+| ![Dashboard, light](docs/screenshots/light-dashboard.png) | ![Dashboard, dark](docs/screenshots/dark-dashboard.png) |
+| ![Login, light](docs/screenshots/light-login.png) | ![Login, dark](docs/screenshots/dark-login.png) |
+
+<img src="docs/screenshots/mobile-home.png" alt="Landing page on a phone" width="260">
+
 ## Features
 
 - **Secure Authentication**: Signup and Login using NextAuth and MongoDB.
